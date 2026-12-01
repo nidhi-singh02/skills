@@ -1,0 +1,21 @@
+{
+  "product": "Qwen 4 Max",
+  "series_tag": "QWEN 4 MAX · REAL-WORLD TEST",
+  "chapters": [["01", "What is Qwen 4 Max?"], ["02", "The setup"], ["03", "The cost"], ["04", "The process"], ["05", "The result"], ["06", "The bill"], ["07", "Verdict"]],
+  "title_l1": "I gave <span class=\"it\">Qwen 4 Max</span>",
+  "title_l2": "one job: ",
+  "title_l2_ul": "edit my reel.",
+  "title_hand": "was it worth it?",
+  "flow": [["Claude Code", "the harness", ["skills", "MCP servers"]], ["OpenRouter", "API gateway", ["$10 credits"]], ["Qwen 4 Max", "high reasoning effort", []]],
+  "effort_label": "Qwen 4 Max runs",
+  "receipt_title": "One short-form reel",
+  "receipt_sub": "edited by qwen/qwen4-max · via OpenRouter",
+  "receipt_total": "$12.60",
+  "receipt_note": "final after v6",
+  "plug_kicker": "Work with me",
+  "plug_title": "Not sure where AI fits in <span class=\"it\">your</span> business?",
+  "plug_tags": ["Industry A", "Industry B", "Industry C"],
+  "contact_email": "{{YOUR_EMAIL}}",
+  "plug_note": "drop me an email — link's in the description too",
+  "end_tagline": "New videos every week."
+}
