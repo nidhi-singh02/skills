@@ -1,0 +1,13 @@
+# Python dependencies for yt-longform-edit (scripts/ and assets/gfx/).
+#
+# System tools — NOT pip-installable, install separately:
+#   ffmpeg, ffprobe      ->  https://ffmpeg.org/download.html  (brew install ffmpeg); needs libvpx (VP9 alpha)
+#   whisper-cli          ->  whisper.cpp  (brew install whisper-cpp); model auto-downloads to ~/.cache/whisper-cpp/
+#   Node.js + npx        ->  graphics render with `npx hyperframes` (https://github.com/heygen-com/hyperframes)
+#   yt-dlp (optional)    ->  only for voice_match.py reference audio
+#
+# Optional voice enhancement (scripts/dfn.py, used when voice_ref/chain.txt exists):
+#   pip install deepfilternet torch torchaudio
+
+numpy>=1.24
+pillow>=10.0
