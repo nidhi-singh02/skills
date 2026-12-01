@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""Cover building blocks (1080x1920). Import; see SKILL.md for the standard recipe.
+"""Clean sticker-style cover blocks (1080x1920). The tilted-sticker house style built from these was
+rejected in testing; the primitives are kept for reference and for the clean "glass" direction in SKILL.md
+(sticker() with angle 0 and a dark fill is an opaque pill; framed() is a rounded card).
 
 Key rule: sticker boxes have EQUAL padding on all four sides, measured from the
 glyph INK bbox (textbbox), never from font metrics.
 """
+import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 # Fonts are shared with the sibling shorts-from-takes skill (SIL OFL, licences in its assets/font-licenses).
-FONTS = Path(__file__).resolve().parent.parent.parent / "shorts-from-takes" / "assets" / "fonts"
+# Install that skill alongside this one, or set SHORTS_COVER_FONTS to a folder holding the two files below.
+FONTS = Path(os.environ.get("SHORTS_COVER_FONTS", Path(__file__).resolve().parent.parent.parent / "shorts-from-takes" / "assets" / "fonts"))
 W, H = 1080, 1920
 ANTON, POP = str(FONTS / "Anton-Regular.ttf"), str(FONTS / "Montserrat-Black.ttf")
 CORAL, SAND, NAVY, VIOLET, PEACH = (255, 107, 87), (242, 217, 176), (22, 32, 74), (169, 139, 255), (255, 177, 153)
 INK, DEEP = (12, 10, 30), (10, 14, 40)
 
-def font(p, s): return ImageFont.truetype(p, s)
+def font(p, s):
+    if not Path(p).exists():
+        raise FileNotFoundError(f"{p} not found: install the shorts-from-takes skill next to this one or set SHORTS_COVER_FONTS")
+    return ImageFont.truetype(p, s)
 
 def face_crop(path, zoom=1.75, cy_frac=0.33):
     """Portrait frame -> 9:16 crop centred on the face region."""
