@@ -1,7 +1,7 @@
 # shorts-from-takes
 
 Give it a batch of **raw clips** — multiple takes, separate shots, or existing reels — and it
-combines them into one finished **vertical Short** (1080×1920), plus the copy to post it. It
+combines them into one finished **vertical Short** (1080×1920), ready to post. It
 trims, orders, stitches, and burns the look onto **any** footage — talking-head, screen
 recordings, b-roll, product, travel, gameplay, vlog:
 
@@ -12,7 +12,11 @@ recordings, b-roll, product, travel, gameplay, vlog:
   pop-in; clips with no speech simply carry none
 - **Title card**, optional **speed-up** (pitch preserved) and per-clip **warm relight**,
   gentle denoise, **−14 LUFS** audio
-- **Ready-to-post metadata** tuned per platform (YouTube Shorts / Instagram Reels / X)
+- **Helper scripts** from real edits — snap cuts into silence, catch mic dropouts, a virtual
+  camera for screen recordings, 1x re-transcribe and frame-check verification (see
+  [`references/lessons.md`](references/lessons.md))
+- Hands off **posting metadata** and the **cover** to the companion `shorts-metadata` and
+  `shorts-cover` skills in this repo
 
 It's an opinionated **house-style layer on top of** the
 [`video-use`](https://github.com/browser-use/video-use) engine — `video-use` does the
@@ -94,9 +98,9 @@ uv run --with pillow python scripts/build.py scripts/spec.json
 Output lands in `output_dir` as `final_v1.mp4` (bump `version` in the spec to compare
 iterations side by side).
 
-**5. Metadata** (optional): ask the agent for posting copy, or follow
-[`references/social-metadata.md`](references/social-metadata.md) to write per-platform
-titles/captions to `…/edit/social_metadata.md`.
+**5. Cover and metadata** (optional): once the video is approved, ask the agent for a cover
+(the `shorts-cover` skill) and then posting copy (the `shorts-metadata` skill, which writes
+per-platform titles/captions to `…/edit/social_metadata.md`).
 
 ## The house style is defaults, not laws
 
@@ -109,8 +113,9 @@ looking at the footage, not hard-coded.
 
 ## Fonts & license
 
-- Bundled fonts — **[Anton](https://fonts.google.com/specimen/Anton)** (captions/title) and
-  **[Montserrat](https://fonts.google.com/specimen/Montserrat)** (fallback) — are under the
+- Bundled fonts — **[Anton](https://fonts.google.com/specimen/Anton)** (captions/title),
+  **[Montserrat](https://fonts.google.com/specimen/Montserrat)** (fallback) and
+  **[Poppins](https://fonts.google.com/specimen/Poppins)** ExtraBold (overlay-kit captions/titles) — are under the
   **SIL Open Font License 1.1** (licenses in `assets/font-licenses/`). Swap in any font via
   `captions.fontfile` + `fonts_dir`.
 - Skill code & docs: **MIT** (see the repo root `LICENSE`).
