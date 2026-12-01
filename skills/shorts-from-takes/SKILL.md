@@ -2,8 +2,9 @@
 name: shorts-from-takes
 description: >-
   Assemble several raw clips — multiple takes, separate shots, or existing reels — into ONE
-  finished, on-brand vertical Short (1080x1920), PLUS ready-to-post YouTube / Instagram /
-  TikTok / X metadata. Use this whenever someone hands over a batch of clips and wants them
+  finished, on-brand vertical Short (1080x1920), then hands off YouTube / Instagram /
+  TikTok / X posting metadata and the cover to the `shorts-metadata` and `shorts-cover`
+  skills. Use this whenever someone hands over a batch of clips and wants them
   stitched into a single short-form video: it selects and orders the best material, fits each
   clip to vertical, burns word-by-word captions, adds a title card, and normalizes audio.
   Works for ANY content — talking-head, screen recordings, b-roll, montage. Trigger on "make a
@@ -19,11 +20,11 @@ compatibility: Requires ffmpeg, ffprobe, and Python 3 with pillow; optionally us
 # Shorts From Takes
 
 Combine several raw clips — alternate takes, separate shots, or existing reels — into one
-finished vertical Short in a consistent house style, then generate platform-tuned posting
-metadata. This skill is a **thin preset over `video-use`**: `video-use` is the engine
+finished vertical Short in a consistent house style, then hand off to the companion skills
+for platform-tuned posting metadata and the cover. This skill is a **thin preset over `video-use`**: `video-use` is the engine
 (transcription, timeline inspection, loudnorm, ffmpeg know-how); this skill carries the
-*recipe* — how to select and order the clips, the look, the caption style, the render script,
-and the metadata playbook.
+*recipe* — how to select and order the clips, the look, the caption style, and the render
+script.
 
 ## When this applies
 Trigger and content coverage are in the description above. The one routing rule worth
@@ -44,7 +45,7 @@ skill is specifically for combining *several* clips into one posted Short.
     Deepgram…) works — just match `references/transcript-schema.md`. No video-use needed.
 - **Loudnorm** borrows video-use's helper if present, else a built-in 2-pass runs — so
   rendering never requires video-use; only transcription does (or a BYO transcript).
-- Fonts are bundled in `assets/fonts/` (Anton + Montserrat). Nothing to download.
+- Fonts are bundled in `assets/fonts/` (Anton + Montserrat + Poppins ExtraBold). Nothing to download.
 
 ## The house style (defaults — deviate when the material calls for it)
 - **Format:** vertical 1080x1920, 30fps, downscaled from source at near-lossless CRF.
@@ -125,20 +126,40 @@ the rendered file, not the plan, before the user ever sees it.
   iteration so the user can compare.
 
 ### 5. Posting metadata (optional — when asked, or offer it)
-Write platform-tuned metadata to `<edit>/social_metadata.md` per
-`references/social-metadata.md` — YouTube Shorts, Instagram Reels, X native video, and TikTok
-(the "when asked" fourth platform), each to that platform's CURRENT algorithm. Research current
-trends first (web search); the reference encodes the durable rules but trends move.
+Use the **`shorts-metadata` skill** in this repo: it owns the output contract
+(`<edit>/social_metadata.md`), the fact-sheet rule, the per-platform playbook, the
+voice-profile template and a checker script. Hard rule, repeated because it is the one that
+costs trust: no incorrect or invented claims in any platform copy; unverified means left out
+and flagged.
+
+### 6. Cover (when asked, or offer it)
+Use the **`shorts-cover` skill** in this repo once the video is approved. It needs things
+this edit already produced: the takes (for a smile frame), the official logo and the proof
+image in `<edit>/assets`, and the approved script (for the headline angle). Sticker-style
+covers tend to read as "AI generated"; that skill holds a hand-made style that holds up.
+
+## Upgrades from real edits (read `references/lessons.md` first)
+Helper scripts, all in `scripts/`:
+- `snap_cuts.py snap|dropout|levels` — snap cut points into real silence (10ms RMS), detect mic dropouts before choosing takes, measure per-span loudness for `gain`.
+- `camera.py` — virtual camera: landscape screen recording or motion video -> readable 9:16 pan/zoom clips (edit `SHOTS`, frame-check every key).
+- `overlay_kit.py` — PIL drawers for frame-rendered overlays: palette-matched caption presets (e.g. D = peach/coral on navy, kept off the face), title with scrim, CTA card that slams the keyword on the spoken word + "+ follow" pill.
+- `verify_1x.py` — slow the render back to 1x and re-transcribe locally (whisper mishears 1.2x).
+- `frame_check.py` — contact sheet of frames at every cut and the first/last 2s.
+
+Defaults that worked in production: 1.2x talking head, native-speed screen/motion clips, 8ms audio fades, no SFX, xfade at every cut, no frozen face end-hold (end on a logo screen), CTA includes follow, script approved before rendering.
+
+After the video: cover -> the `shorts-cover` skill (step 6); posting copy -> the `shorts-metadata` skill (step 5). Order: video approved, then cover, then metadata, because the titles are written to complement the cover without repeating its words.
 
 ## Files
 - `scripts/build.py` — the render engine (reads a spec.json; `--preview` and `--check` modes).
   Self-contained: borrows video-use's loudnorm if present, else uses a built-in 2-pass.
 - `scripts/spec.example.json` — worked example: several clips assembled into one Short (copy + edit paths).
+- `scripts/snap_cuts.py`, `camera.py`, `overlay_kit.py`, `verify_1x.py`, `frame_check.py` — helpers listed above.
 - `references/render-notes.md` — spec schema + hard rules + gotchas. Read before editing render.
-- `references/social-metadata.md` — the 4-platform metadata playbook + paste-ready templates.
+- `references/lessons.md` — production lessons, each of which cost a re-render. Read before the first render.
 - `references/transcript-schema.md` — the transcript JSON captions read (bring your own).
 - `requirements.txt` — Python deps (`pillow`); ffmpeg/ffprobe are system tools.
-- `assets/fonts/` — Anton (caption/title), Montserrat (fallback); SIL OFL, licenses in `assets/font-licenses/`.
+- `assets/fonts/` — Anton (caption/title), Montserrat (fallback), Poppins ExtraBold (overlay-kit captions/titles); SIL OFL, licenses in `assets/font-licenses/`.
 
 ## Staying current with video-use
 This skill deliberately does NOT copy video-use's engine — it calls it, so upstream fixes
