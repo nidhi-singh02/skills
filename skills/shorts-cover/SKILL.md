@@ -22,8 +22,7 @@ drawn metaphors, fake UI, a re-lit or cut-out face) gets rejected as "AI generat
 `<edit>` means the project's `edit` folder. `<skill>` means this skill's folder.
 Run every command below from `<edit>/thumbnail`, and run the Python ones as
 `uv run --with pillow --with numpy python <script> ...` so pillow and numpy are present.
-The main editing skill is `shorts-from-takes`; posting copy follows its
-`references/social-metadata.md`.
+The main editing skill is `shorts-from-takes`; posting copy is the `shorts-metadata` skill.
 
 ## Style directions
 
