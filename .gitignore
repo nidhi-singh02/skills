@@ -6,3 +6,6 @@ venv/
 
 # macOS
 .DS_Store
+
+# Compiled helper (built locally from seg.swift)
+skills/yt-thumbnail-longform/scripts/seg
