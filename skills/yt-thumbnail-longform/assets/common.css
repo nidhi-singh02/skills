@@ -1,0 +1,10 @@
+@font-face{font-family:IS;src:url(InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(InstrumentSerif-Italic.ttf)}
+@font-face{font-family:MR;src:url(Manrope.ttf);font-weight:200 800}
+@font-face{font-family:JB;src:url(JBMono.ttf)}
+@font-face{font-family:CV;src:url(Caveat.ttf);font-weight:400 700}
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+.c{position:relative;width:1280px;height:720px;overflow:hidden}
+.a{position:absolute}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .22 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+.tape{display:none;position:absolute;width:130px;height:34px;background:rgba(230,178,62,.8);box-shadow:0 1px 2px rgba(0,0,0,.15)}
