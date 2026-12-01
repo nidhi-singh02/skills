@@ -4,5 +4,5 @@ The skills' own code and documentation are covered by the MIT license (see LICEN
 
 Bundled fonts keep their own licenses:
 
-- **Anton** and **Montserrat** — SIL Open Font License 1.1, see skills/shorts-from-takes/assets/font-licenses/
+- **Anton**, **Montserrat** and **Poppins** — SIL Open Font License 1.1, see skills/shorts-from-takes/assets/font-licenses/
 - **Departure Mono** — MIT, see skills/video-to-articles/assets/DepartureMono-LICENSE.txt
