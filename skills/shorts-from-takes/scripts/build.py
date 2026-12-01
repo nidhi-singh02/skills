@@ -550,7 +550,7 @@ def build_ass(segs, offsets, cfg, edit, out: Path, fonts_dir: Path = None):
 
 def make_title(cfg, fonts_dir, out: Path):
     from PIL import Image, ImageDraw, ImageFont
-    W = cfg["width"]; k = W / 1080; H = int(460 * k)  # title geometry scales with output width
+    W = cfg["width"]; k = W / 1080; H = int(cfg.get("title_height", 460) * k)  # title geometry scales with output width
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     # The title may use its own face so it reads as a separate layer from the captions.
     # "title_fontfile" is either a bare name inside fonts_dir or an absolute path;
@@ -757,7 +757,7 @@ def main():
         ti = n  # title.png is appended as input index n, after the n block inputs
         vp.append(f"[{ti}:v]format=rgba,fade=t=in:st=0:d=0.3:alpha=1,"
                   f"fade=t=out:st={ts-0.3:.2f}:d=0.3:alpha=1[ttl]")
-        vp.append(f"{cur}[ttl]overlay=(W-w)/2:{int(110 * cfg['width'] / 1080)}:enable='between(t,0,{ts})'[v1]")
+        vp.append(f"{cur}[ttl]overlay=(W-w)/2:{int(cfg.get('title_y', 110) * cfg['width'] / 1080)}:enable='between(t,0,{ts})'[v1]")
         cur = "[v1]"
     # image inserts — B-roll glimpses (a screenshot, a chart, a doc snippet) floated
     # over the video: [{"file","start","end","x","y"}] in OUTPUT seconds. 0.15s alpha
