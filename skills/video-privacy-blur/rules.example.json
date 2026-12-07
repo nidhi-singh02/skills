@@ -1,0 +1,15 @@
+{
+  "literals": ["Your Name", "yourusername", "your-macbook", "client-or-repo-name"],
+  "patterns_note": "Defaults already cover emails (also cut-off ones), bcrypt hashes, sk-/JWT/AWS/GitHub/Slack tokens, OAuth URL parts, UUIDs. Add only extra regexes here under 'patterns' (this REPLACES the defaults, so copy them from scripts/common.py first).",
+  "line_extend": 700,
+  "pad_x": 10,
+  "pad_y": 8,
+  "protect": [
+    {
+      "radius": 0.3,
+      "keyframes": [
+        {"t": 0.0, "box": [960, 90, 1230, 380]}
+      ]
+    }
+  ]
+}

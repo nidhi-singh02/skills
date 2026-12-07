@@ -1,0 +1,9 @@
+# Python dependencies for video-privacy-blur (scripts/).
+#
+# System tools — NOT pip-installable, install separately:
+#   ffmpeg, ffprobe  ->  https://ffmpeg.org/download.html  (brew install ffmpeg)
+#   tesseract        ->  https://github.com/tesseract-ocr/tesseract  (brew install tesseract)
+
+opencv-python-headless>=4.8
+numpy>=1.24
+pillow>=10.0
